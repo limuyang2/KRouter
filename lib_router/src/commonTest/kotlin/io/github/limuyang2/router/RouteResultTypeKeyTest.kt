@@ -4,7 +4,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
 
-class RouteResultTypeKeyWebTest {
+class RouteResultTypeKeyTest {
     private object First {
         class Result
     }

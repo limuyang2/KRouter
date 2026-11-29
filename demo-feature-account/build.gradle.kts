@@ -36,6 +36,7 @@ kotlin {
 
     iosArm64()
     iosSimulatorArm64()
+    macosArm64()
 
     sourceSets {
         commonMain.dependencies {
@@ -58,6 +59,7 @@ dependencies {
     add("kspWasmJs", project(":lib_router_ksp"))
     add("kspIosArm64", project(":lib_router_ksp"))
     add("kspIosSimulatorArm64", project(":lib_router_ksp"))
+    add("kspMacosArm64", project(":lib_router_ksp"))
 }
 
 // moduleId is inferred from the project group and name.

@@ -53,6 +53,8 @@ kotlin {
         }
     }
 
+    macosArm64()
+
     sourceSets {
         commonMain {
             dependencies {
@@ -92,6 +94,10 @@ kotlin {
         jvmTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
         }
+
+        macosArm64Test.dependencies {
+            implementation(libs.kotlinx.coroutines.test)
+        }
     }
 }
 
@@ -103,6 +109,7 @@ dependencies {
     add("kspWasmJs", project(":lib_router_ksp"))
     add("kspIosArm64", project(":lib_router_ksp"))
     add("kspIosSimulatorArm64", project(":lib_router_ksp"))
+    add("kspMacosArm64", project(":lib_router_ksp"))
 }
 
 // 聚合当前编译依赖的模块索引，生成 RouterAggregatedRegistry。

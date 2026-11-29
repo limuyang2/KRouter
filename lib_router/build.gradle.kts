@@ -3,7 +3,6 @@ import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.kotlin.multiplatform.library)
-    alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.kotlin.compose)
     `maven-publish`
     signing
@@ -50,6 +49,8 @@ kotlin {
         }
     }
 
+    macosArm64()
+
     sourceSets {
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -71,7 +72,7 @@ kotlin {
         androidMain.dependencies {
         }
 
-        iosMain.dependencies {
+        appleMain.dependencies {
         }
 
         jvmMain.dependencies {
@@ -101,6 +102,7 @@ publishing {
             "wasmJs" -> "$mArtifactId-wasm-js"
             "iosArm64" -> "$mArtifactId-ios-arm64"
             "iosSimulatorArm64" -> "$mArtifactId-ios-simulator-arm64"
+            "macosArm64" -> "$mArtifactId-macos-arm64"
             else -> artifactId
         }
     }

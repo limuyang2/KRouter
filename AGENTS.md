@@ -2,21 +2,21 @@
 
 ## Project Structure & Module Organization
 
-- `lib_router/`: Navigation 3 runtime. Targets: Android, JVM, JS, Wasm, iOS. Sources: `src/commonMain`, `src/androidMain`, `src/jvmMain`, and `src/iosMain`.
+- `lib_router/`: Navigation 3 runtime. Targets: Android, JVM, JS, Wasm, iOS, macOS (`macosArm64`). Sources: `src/commonMain`, `src/androidMain`, `src/jvmMain`, `src/appleMain`, and `src/webMain`.
 - `lib_router_ksp/`: processors/templates. `router-gradle-plugin/`: versioned indices, with TestKit tests in `src/test/kotlin`. Both compile `router-index-protocol/` sources.
 - `composeApp/`: shared demo — a "route verification console" home page with five case categories (navigation/params, interceptors, results, back stack, cross-module). `androidApp/`, `desktopApp/`, `iosApp/`, and `webApp/` (JS + Wasm browser) are hosts. Assets include `androidApp/src/main/res/` and `iosApp/iosApp/Assets.xcassets/`.
-- `demo-feature-{product,account,shared}/`: KMP route fixtures testing diamond aggregation via `api`. Integration tests: `composeApp/src/jvmTest/` and `composeApp/src/webTest/` (shared by JS/Wasm, Karma + headless Chrome); device tests: `androidApp/src/androidTest/`.
-- Runtime tests: `lib_router/src/jvmTest/`. Versions: `gradle/libs.versions.toml`; release version: `ROUTER_VERSION` in `gradle.properties`. Never edit generated outputs.
+- `demo-feature-{product,account,shared}/`: KMP route fixtures testing diamond aggregation via `api`. Integration tests: `composeApp/src/jvmTest/`, `composeApp/src/webTest/` (shared by JS/Wasm, Karma + headless Chrome), and `composeApp/src/macosArm64Test/`; device tests: `androidApp/src/androidTest/`.
+- Runtime tests: `lib_router/src/jvmTest/`, `lib_router/src/commonTest/`, `lib_router/src/appleTest/`, and `lib_router/src/webTest/`. Versions: `gradle/libs.versions.toml`; release version: `ROUTER_VERSION` in `gradle.properties`. Never edit generated outputs.
 
 ## Build, Test, and Development Commands
 
-Use the wrapper and JDK 21. Android requires its SDK; iOS requires macOS/Xcode.
+Use the wrapper and JDK 21. Android requires its SDK; iOS/macOS targets require macOS (Xcode for iOS).
 
 - `./gradlew :lib_router:jvmTest`: run runtime regression tests.
-- `./gradlew :composeApp:jvmTest`: test generated registration, parameters, and results.
+- `./gradlew :composeApp:jvmTest` / `:composeApp:macosArm64Test`: test generated registration, parameters, and results.
 - `./gradlew :router-gradle-plugin:test`: test indices, dependency selection, publication, caches, and KSP compilations.
 - `./gradlew :lib_router:compileAndroidMain :composeApp:compileKotlinJvm`: compile Android runtime and JVM demo, including KSP and aggregation.
-- `./gradlew :lib_router:compileKotlinIosArm64 :lib_router:compileKotlinIosSimulatorArm64`: check both iOS runtime targets.
+- `./gradlew :lib_router:compileKotlinIosArm64 :lib_router:compileKotlinIosSimulatorArm64 :lib_router:compileKotlinMacosArm64`: check Apple runtime targets (`:lib_router:macosArm64Test` runs `src/appleTest/` and `src/commonTest/` on macOS).
 - `./gradlew :androidApp:assembleDebug`: build the Android demo APK.
 - `./gradlew :androidApp:connectedDebugAndroidTest`: run Compose instrumented tests on a connected device.
 - `./gradlew :desktopApp:run`: launch the desktop demo.

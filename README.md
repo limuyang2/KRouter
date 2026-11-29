@@ -24,7 +24,7 @@ KRouter 提供路由解析、导航栈操作和模块注册能力；页面展示
 - **返回控制**：关闭当前页、回退到指定页、移除匹配页、清栈、`popUpTo` 锚点修剪、`singleTask` 复用拉顶及根页保护；受保护页面无论在栈内哪个位置都不可被移除。
 - **拦截器**：支持全局、页面声明和 Owner 外置绑定的 Push / Pop 拦截器，链上可获取执行当前操作的 `Navigator`；`interceptorResolver` 可接入 DI 容器（如 Koin）提供拦截器实例。
 - **多模块**：按宿主实际编译依赖聚合模块索引，处理传递依赖和菱形依赖去重。
-- **跨平台**：共享路由 API，目标包括 Android、JVM Desktop、iOS、Kotlin/JS 和 Wasm。
+- **跨平台**：共享路由 API，目标包括 Android、JVM Desktop、iOS、macOS（Arm64）、Kotlin/JS 和 Wasm。
 
 ## 目录
 
@@ -47,7 +47,7 @@ KRouter 已发布到 [Maven Central](https://central.sonatype.com/artifact/io.gi
 
 | 构件 | 坐标 | 说明 |
 | --- | --- | --- |
-| 运行时库 | [io.github.limuyang2:router](https://central.sonatype.com/artifact/io.github.limuyang2/router) | KMP 库，按 target 解析 Android / JVM / iOS / JS / Wasm 变体。 |
+| 运行时库 | [io.github.limuyang2:router](https://central.sonatype.com/artifact/io.github.limuyang2/router) | KMP 库，按 target 解析 Android / JVM / iOS / JS / Wasm 变体（未发布版本新增 macOS Arm64）。 |
 | KSP 处理器 | [io.github.limuyang2:router-ksp](https://central.sonatype.com/artifact/io.github.limuyang2/router-ksp) | 生成路由信息、实例工厂和注册代码，每个 target 单独添加。 |
 | 宿主插件 | [io.github.limuyang2.router](https://central.sonatype.com/artifact/io.github.limuyang2.router/io.github.limuyang2.router.gradle.plugin) | 聚合依赖索引，生成 `RouterAggregatedRegistry`。 |
 | 业务模块插件 | [io.github.limuyang2.router.module](https://central.sonatype.com/artifact/io.github.limuyang2.router.module/io.github.limuyang2.router.module.gradle.plugin) | 生成模块索引。两个插件共用 [router-gradle-plugin](https://central.sonatype.com/artifact/io.github.limuyang2/router-gradle-plugin) 实现。 |

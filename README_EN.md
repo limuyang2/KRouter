@@ -24,7 +24,7 @@ KRouter provides route resolution, navigation-stack operations, and module regis
 - **Back control**: Close the current page, roll back to a specific page, remove matching pages, clear the stack, `popUpTo` anchor trimming, `singleTask` reuse-to-top, and root-page protection; protected pages can never be removed wherever they sit in the stack.
 - **Interceptors**: Global, page-declared, and owner-bound Push / Pop interceptors, with the executing `Navigator` available on the chain; `interceptorResolver` plugs DI containers (e.g. Koin) into interceptor construction.
 - **Multi-module**: Aggregates module indices from the host's actual compile dependencies, handling transitive dependencies and diamond-dependency deduplication.
-- **Cross-platform**: A shared routing API targeting Android, JVM Desktop, iOS, Kotlin/JS, and Wasm.
+- **Cross-platform**: A shared routing API targeting Android, JVM Desktop, iOS, macOS (Arm64), Kotlin/JS, and Wasm.
 
 ## Contents
 
@@ -47,7 +47,7 @@ KRouter is published to [Maven Central](https://central.sonatype.com/artifact/io
 
 | Artifact | Coordinates | Notes |
 | --- | --- | --- |
-| Runtime library | [io.github.limuyang2:router](https://central.sonatype.com/artifact/io.github.limuyang2/router) | KMP library; resolves Android / JVM / iOS / JS / Wasm variants per target. |
+| Runtime library | [io.github.limuyang2:router](https://central.sonatype.com/artifact/io.github.limuyang2/router) | KMP library; resolves Android / JVM / iOS / JS / Wasm variants per target (macOS Arm64 added in unreleased). |
 | KSP processor | [io.github.limuyang2:router-ksp](https://central.sonatype.com/artifact/io.github.limuyang2/router-ksp) | Generates route metadata, instance factories, and registration code; add per target. |
 | Host plugin | [io.github.limuyang2.router](https://central.sonatype.com/artifact/io.github.limuyang2.router/io.github.limuyang2.router.gradle.plugin) | Aggregates dependency indices and generates `RouterAggregatedRegistry`. |
 | Feature-module plugin | [io.github.limuyang2.router.module](https://central.sonatype.com/artifact/io.github.limuyang2.router.module/io.github.limuyang2.router.module.gradle.plugin) | Produces module indices. Both plugins share the [router-gradle-plugin](https://central.sonatype.com/artifact/io.github.limuyang2/router-gradle-plugin) implementation. |

@@ -6,6 +6,13 @@ All notable changes to this project are documented in this file.
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/lang/zh-CN/).
 
+## [Unreleased]
+
+### 新增 / Added
+
+- **新增 `macosArm64` 多平台 target**：`lib_router`、`composeApp` 及 `demo-feature-*` 示例模块接入 `macosArm64`，Apple 平台实现抽取至 `appleMain`（iOS 与 macOS 共用），`lib_router` 发布产物新增 `router-macos-arm64` 变体。
+  - **Add `macosArm64` multiplatform target**: Add `macosArm64` to `lib_router`, `composeApp`, and `demo-feature-*` modules, extract shared Apple platform actuals into `appleMain` (shared by iOS and macOS), and publish the `router-macos-arm64` variant for `lib_router`.
+
 ## [1.6.0] - 2026-11-20
 
 ### 新增 / Added

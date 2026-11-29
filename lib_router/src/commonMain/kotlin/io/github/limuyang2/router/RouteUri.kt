@@ -2,11 +2,11 @@ package io.github.limuyang2.router
 
 /**
  * 跨平台 URI 抽象，提供 scheme / host / path / query 的解析能力。
- * 各平台通过 expect/actual 对接 Uri (Android) / NSURLComponents (iOS) / java.net.URI (JVM)，
+ * 各平台通过 expect/actual 对接 Uri (Android) / NSURLComponents (Apple: iOS / macOS) / java.net.URI (JVM)，
  * JS 和 Wasm 共用 Kotlin URI 解析实现。
  *
  * Cross-platform URI abstraction for scheme, host, path and query. Platform implementations use
- * Android Uri, iOS NSURLComponents and JVM java.net.URI; JS and Wasm share a Kotlin URI parser.
+ * Android Uri, Apple NSURLComponents (iOS / macOS) and JVM java.net.URI; JS and Wasm share a Kotlin URI parser.
  */
 expect class RouteUri {
 

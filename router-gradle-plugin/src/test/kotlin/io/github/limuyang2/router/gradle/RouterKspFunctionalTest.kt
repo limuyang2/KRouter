@@ -472,33 +472,44 @@ class RouterKspFunctionalTest {
         assertTrue(File(root, "host/build/generated/routerAggregate/demoStaging/kotlin/sample/AllRoutes.kt").readText().contains("ModuleRouterRegistry"))
     }
 
-    @Test fun `iOS compilation consumes local and published platform indices`() {
-        assumeTrue("Kotlin Native iOS integration requires macOS", System.getProperty("os.name").contains("Mac"))
+    @Test fun `Apple iOS and macOS compilation consumes local and published platform indices`() {
+        assumeTrue("Kotlin Native Apple integration requires macOS", System.getProperty("os.name").contains("Mac"))
         val root = fixture(lateRoutes = false)
         File(root, "api/src/main").renameTo(File(root, "api/src/commonMain"))
         File(root, "api/build.gradle").writeText("""
             plugins { id 'org.jetbrains.kotlin.multiplatform'; id 'maven-publish' }
             group='example'; version='1.0'
-            kotlin { jvm(); iosArm64(); iosSimulatorArm64() }
+            kotlin { jvm(); iosArm64(); iosSimulatorArm64(); macosArm64() }
             publishing { repositories { maven { url=rootProject.layout.projectDirectory.dir('repo') } } }
         """.trimIndent())
         listOf("feature", "host").forEach { name ->
             val script = File(root, "$name/build.gradle")
             script.writeText(script.readText()
-                .replace("jvm('${if (name == "feature") "backend" else "desktop"}')", "jvm('${if (name == "feature") "backend" else "desktop"}'); iosArm64(); iosSimulatorArm64()")
-                .replace(if (name == "feature") "backendMain { dependencies" else "desktopMain { dependencies", "commonMain { dependencies") + "\ndependencies { add('kspIosArm64', project(':processor')); add('kspIosSimulatorArm64', project(':processor')) }\n")
+                .replace("jvm('${if (name == "feature") "backend" else "desktop"}')", "jvm('${if (name == "feature") "backend" else "desktop"}'); iosArm64(); iosSimulatorArm64(); macosArm64()")
+                .replace(if (name == "feature") "backendMain { dependencies" else "desktopMain { dependencies", "commonMain { dependencies") + "\ndependencies { add('kspIosArm64', project(':processor')); add('kspIosSimulatorArm64', project(':processor')); add('kspMacosArm64', project(':processor')) }\n")
         }
-        listOf("iosArm64Main", "iosSimulatorArm64Main").forEach { sourceSet ->
+        listOf("iosArm64Main", "iosSimulatorArm64Main", "macosArm64Main").forEach { sourceSet ->
             File(root, "host/src/$sourceSet/kotlin/sample/Start.kt").apply {
                 parentFile.mkdirs(); writeText("package sample\nfun start() = AllRoutes.registerAll()")
             }
         }
-        run(root, ":host:compileKotlinIosArm64", ":host:compileKotlinIosSimulatorArm64")
+        run(root, ":host:compileKotlinIosArm64", ":host:compileKotlinIosSimulatorArm64", ":host:compileKotlinMacosArm64")
         run(root, ":api:publish", ":feature:publish")
-        run(root, ":host:compileKotlinIosSimulatorArm64", "-Pexternal=true")
-        val nativeIndex = RouterIndex.decode(File(root, "feature/build/routerIndex/iosSimulatorArm64Main/router-index.json").readText())
+        val externalResult = run(
+            root,
+            ":host:compileKotlinIosArm64",
+            ":host:compileKotlinIosSimulatorArm64",
+            ":host:compileKotlinMacosArm64",
+            "-Pexternal=true",
+        )
         val jvmIndex = RouterIndex.decode(File(root, "feature/build/routerIndex/backendMain/router-index.json").readText())
-        assertEquals(jvmIndex, nativeIndex)
+        listOf("iosArm64Main", "iosSimulatorArm64Main", "macosArm64Main").forEach { sourceSet ->
+            assertNull(externalResult.task(":feature:prepare${sourceSet.replaceFirstChar(Char::uppercase)}RouterIndex"))
+            val aggregate = File(root, "host/build/generated/routerAggregate/$sourceSet/kotlin/sample/AllRoutes.kt").readText()
+            assertTrue("Missing aggregated registry in $sourceSet:\n$aggregate", aggregate.contains("ModuleRouterRegistry"))
+            val nativeIndex = RouterIndex.decode(File(root, "feature/build/routerIndex/$sourceSet/router-index.json").readText())
+            assertEquals(jvmIndex, nativeIndex)
+        }
     }
 
     @Test fun `Android KMP modules publish and consume indices through root coordinates`() {
