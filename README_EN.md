@@ -7,7 +7,7 @@
 
 A routing library for Kotlin Multiplatform and Compose Navigation 3. Through annotations, KSP, and Gradle module aggregation, it brings URLs, page instances, parameter injection, interceptors, and result delivery into a single navigation API.
 
-**Status: [1.6.0](https://central.sonatype.com/artifact/io.github.limuyang2/router) released on Maven Central; [1.6.1](CHANGELOG.md) packaged and pending upload.**
+**Status: [1.6.1](https://central.sonatype.com/artifact/io.github.limuyang2/router) released on Maven Central.**
 
 ## About this project
 
