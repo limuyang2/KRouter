@@ -4,13 +4,13 @@
 
 - `lib_router/`: Navigation 3 runtime. Targets: Android, JVM, JS, Wasm, iOS, macOS (`macosArm64`). Sources: `src/commonMain`, `src/androidMain`, `src/jvmMain`, `src/appleMain`, and `src/webMain`.
 - `lib_router_ksp/`: processors/templates. `router-gradle-plugin/`: versioned indices, with TestKit tests in `src/test/kotlin`. Both compile `router-index-protocol/` sources.
-- `composeApp/`: shared demo — a "route verification console" home page with five case categories (navigation/params, interceptors, results, back stack, cross-module). `androidApp/`, `desktopApp/`, `iosApp/`, and `webApp/` (JS + Wasm browser) are hosts. Assets include `androidApp/src/main/res/` and `iosApp/iosApp/Assets.xcassets/`.
+- `composeApp/`: shared demo — a "route verification console" home page with five case categories (navigation/params, interceptors, results, back stack, cross-module). `androidApp/`, `desktopApp/`, `iosApp/`, `macosApp/`, and `webApp/` (JS + Wasm browser) are hosts. Assets include `androidApp/src/main/res/`, `iosApp/iosApp/Assets.xcassets/`, and `macosApp/macosApp/Assets.xcassets/`.
 - `demo-feature-{product,account,shared}/`: KMP route fixtures testing diamond aggregation via `api`. Integration tests: `composeApp/src/jvmTest/`, `composeApp/src/webTest/` (shared by JS/Wasm, Karma + headless Chrome), and `composeApp/src/macosArm64Test/`; device tests: `androidApp/src/androidTest/`.
 - Runtime tests: `lib_router/src/jvmTest/`, `lib_router/src/commonTest/`, `lib_router/src/appleTest/`, and `lib_router/src/webTest/`. Versions: `gradle/libs.versions.toml`; release version: `ROUTER_VERSION` in `gradle.properties`. Never edit generated outputs.
 
 ## Build, Test, and Development Commands
 
-Use the wrapper and JDK 21. Android requires its SDK; iOS/macOS targets require macOS (Xcode for iOS).
+Use the wrapper and JDK 21. Android requires its SDK; iOS/macOS targets require macOS (Xcode for `iosApp` and `macosApp`).
 
 - `./gradlew :lib_router:jvmTest`: run runtime regression tests.
 - `./gradlew :composeApp:jvmTest` / `:composeApp:macosArm64Test`: test generated registration, parameters, and results.

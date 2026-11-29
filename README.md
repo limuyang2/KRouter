@@ -720,13 +720,14 @@ KRouter 使用显式模块索引和宿主聚合入口完成跨平台注册。
 
 ## 运行 Demo
 
-克隆仓库后使用 Gradle Wrapper。需要 JDK 21；Android Demo 需要对应 SDK，iOS 需要 macOS 和 Xcode，浏览器测试需要 Chrome。当前构建版本以 [版本目录](gradle/libs.versions.toml) 和 [Wrapper 配置](gradle/wrapper/gradle-wrapper.properties) 为准。
+克隆仓库后使用 Gradle Wrapper。需要 JDK 21；Android Demo 需要对应 SDK，iOS 与原生 macOS（`macosApp`）需要 macOS 和 Xcode，浏览器测试需要 Chrome。当前构建版本以 [版本目录](gradle/libs.versions.toml) 和 [Wrapper 配置](gradle/wrapper/gradle-wrapper.properties) 为准。
 
 | 平台 | 入口 | 运行或构建 |
 | --- | --- | --- |
 | Android | `androidApp` | `./gradlew :androidApp:assembleDebug`，随后安装 APK。 |
 | Desktop | `desktopApp` | `./gradlew :desktopApp:run` |
 | iOS | `iosApp` | 使用 Xcode 打开 `iosApp/iosApp.xcodeproj` 并运行。 |
+| macOS (Native) | `macosApp` | 使用 Xcode 打开 `macosApp/macosApp.xcodeproj` 并运行。 |
 | Wasm | `webApp` | `./gradlew :webApp:wasmJsBrowserDevelopmentRun` |
 | Kotlin/JS | `webApp` | `./gradlew :webApp:jsBrowserDevelopmentRun` |
 

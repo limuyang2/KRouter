@@ -723,13 +723,14 @@ See the [module aggregation architecture doc](docs/router-plugin-architecture.md
 
 ## Running the demo
 
-After cloning, use the Gradle Wrapper. JDK 21 is required; the Android demo needs its SDK, iOS requires macOS and Xcode, and browser tests require Chrome. Build versions follow the [version catalog](gradle/libs.versions.toml) and [wrapper configuration](gradle/wrapper/gradle-wrapper.properties).
+After cloning, use the Gradle Wrapper. JDK 21 is required; the Android demo needs its SDK, iOS and native macOS (`macosApp`) require macOS and Xcode, and browser tests require Chrome. Build versions follow the [version catalog](gradle/libs.versions.toml) and [wrapper configuration](gradle/wrapper/gradle-wrapper.properties).
 
 | Platform | Entry | Run or build |
 | --- | --- | --- |
 | Android | `androidApp` | `./gradlew :androidApp:assembleDebug`, then install the APK. |
 | Desktop | `desktopApp` | `./gradlew :desktopApp:run` |
 | iOS | `iosApp` | Open `iosApp/iosApp.xcodeproj` in Xcode and run it. |
+| macOS (Native) | `macosApp` | Open `macosApp/macosApp.xcodeproj` in Xcode and run it. |
 | Wasm | `webApp` | `./gradlew :webApp:wasmJsBrowserDevelopmentRun` |
 | Kotlin/JS | `webApp` | `./gradlew :webApp:jsBrowserDevelopmentRun` |
 
