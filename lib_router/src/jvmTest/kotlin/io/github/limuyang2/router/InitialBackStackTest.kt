@@ -1,5 +1,7 @@
 package io.github.limuyang2.router
 
+import androidx.compose.runtime.snapshots.MutableSnapshot
+import androidx.compose.runtime.snapshots.Snapshot
 import io.github.limuyang2.router.info.ParseRouterInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -118,6 +120,109 @@ class InitialBackStackTest {
             assertSame(start, navigator.last())
             assertEquals(1, navigator.backStack.size)
         } finally {
+            navigator.core.cancel()
+        }
+    }
+
+    @Test
+    fun constructedInsideUnappliedMutableSnapshotIsNonEmptyInGlobalSnapshot() = withRouter {
+        val start = Page(11)
+        val snapshot = Snapshot.takeMutableSnapshot()
+        var navigator: Navigator? = null
+        try {
+            navigator = snapshot.enter { Navigator(start) }
+            // 快照尚未 apply 时，外部全局快照也不应读到空栈。
+            assertEquals(1, navigator.backStack.size)
+            assertSame(start, navigator.last())
+
+            // 快照被丢弃后，全局快照依然保留初始起点。
+            snapshot.dispose()
+            assertEquals(1, navigator.backStack.size)
+            assertSame(start, navigator.last())
+        } finally {
+            snapshot.dispose()
+            navigator?.core?.cancel()
+        }
+    }
+
+    @Test
+    fun constructedInsideReadonlySnapshotSucceedsWithoutWriteError() = withRouter {
+        val start = Page(12)
+        val snapshot = Snapshot.takeSnapshot()
+        var navigator: Navigator? = null
+        try {
+            navigator = snapshot.enter {
+                val nav = Navigator(start)
+                assertEquals(1, nav.backStack.size)
+                assertSame(start, nav.last())
+                nav
+            }
+            snapshot.dispose()
+            assertEquals(1, navigator.backStack.size)
+            assertSame(start, navigator.last())
+        } finally {
+            snapshot.dispose()
+            navigator?.core?.cancel()
+        }
+    }
+
+    @Test
+    fun concurrentSnapshotTakenDuringInterceptorResolutionSeesSeededStartEntry() = withRouter {
+        var compositionSnapshot: MutableSnapshot? = null
+        RouterSingleton.providers += object : ModuleRouter {
+            override fun routeMasterKV(): Map<KClass<*>, ParseRouterInfo> = emptyMap()
+            override fun routeAliasesKV(): Map<String, KClass<*>> = emptyMap()
+            override fun globalPushInterceptors(): List<GlobalPushInterceptorInfo> {
+                // 模拟首帧组合快照在 Core.init 解析全局拦截器的间隙开启。
+                compositionSnapshot = Snapshot.takeMutableSnapshot()
+                return emptyList()
+            }
+
+            override fun globalPopInterceptors(): List<GlobalPopInterceptorInfo> = emptyList()
+            override fun entryProviderInstaller(): EntryProviderInstaller = {}
+        }
+
+        val start = Page(13)
+        var navigator: Navigator? = null
+        try {
+            val nav = Navigator(start).also { navigator = it }
+            val snapshot = checkNotNull(compositionSnapshot)
+            val seen = snapshot.enter { nav.backStack.toList() }
+            assertEquals(1, seen.size)
+            assertSame(start, seen.single())
+        } finally {
+            compositionSnapshot?.dispose()
+            navigator?.core?.cancel()
+        }
+    }
+
+    @Test
+    fun unknownUrlPushDoesNotMutateBackStackSnapshot() = withRouter {
+        val start = Page(14)
+        val navigator = Navigator(start)
+        val callbacks = mutableListOf<String>()
+        var backStackWriteCount = 0
+        val observerHandle = Snapshot.registerGlobalWriteObserver { state ->
+            if (state === navigator.backStack) {
+                backStackWriteCount++
+            }
+        }
+        try {
+            navigator.push {
+                url = "test://missing/unknown"
+                routeBeforeCallback = { callbacks += "before" }
+                routeSuccessCallback = { callbacks += "success" }
+                routeFailureCallback = { callbacks += "failure" }
+                routeCompletedCallback = { callbacks += "completed" }
+            }
+            runCurrent()
+
+            assertEquals(0, backStackWriteCount)
+            assertEquals(listOf("before", "failure", "completed"), callbacks)
+            assertEquals(1, navigator.backStack.size)
+            assertSame(start, navigator.last())
+        } finally {
+            observerHandle.dispose()
             navigator.core.cancel()
         }
     }

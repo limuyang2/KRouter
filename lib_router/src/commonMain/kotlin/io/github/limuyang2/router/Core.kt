@@ -1,6 +1,5 @@
 package io.github.limuyang2.router
 
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import io.github.limuyang2.router.info.ParseRouterInfo
 import kotlinx.coroutines.CoroutineExceptionHandler
@@ -80,7 +79,7 @@ internal class Core(
         internal val aliasesKV: MutableMap<String, KClass<*>> = HashMap()
     }
 
-    internal val mBackStack: SnapshotStateList<IRouterEntryProvider> = mutableStateListOf()
+    internal val mBackStack: SnapshotStateList<IRouterEntryProvider>
 
     /** 受保护页面类型；豁免所有移除路径（柱模型：修剪穿透，仅其自身保留原位）。 */
     internal val protectedClasses = mutableSetOf<KClass<*>>()
@@ -106,12 +105,7 @@ internal class Core(
     private val resultStore = ResultStore()
     private val navigationLock = Mutex()
     // 唯一的 result runtime 入口。Compose 侧通过 decorator 拿到它，Core 侧直接使用同一个 store。
-    internal val routeResultController = RouteResultController(
-        resultStore = resultStore,
-        navigationLock = navigationLock,
-        scope = this,
-        isOwnerForeground = { owner -> mBackStack.lastOrNull()?.contentKey() == owner },
-    )
+    internal val routeResultController: RouteResultController
 
     private val _backStackEvents = MutableSharedFlow<BackStackEvent>(replay = 0, extraBufferCapacity = 8, onBufferOverflow = BufferOverflow.SUSPEND)
     internal val backStackEvents: SharedFlow<BackStackEvent> get() = _backStackEvents.asSharedFlow()
@@ -122,6 +116,17 @@ internal class Core(
             masterKV.putAll(provider.routeMasterKV())
             aliasesKV.putAll(provider.routeAliasesKV())
         }
+
+        // 路由表就位后一次性构造含起点的 SnapshotStateList，避免先建空表再 add
+        // 导致非全局快照或并发快照读到空栈。
+        val startEntry = resolveStartEntry(startDestination)
+        mBackStack = SnapshotStateList(1) { startEntry }
+        routeResultController = RouteResultController(
+            resultStore = resultStore,
+            navigationLock = navigationLock,
+            scope = this,
+            isOwnerForeground = { owner -> mBackStack.lastOrNull()?.contentKey() == owner },
+        )
 
         globalPushInterceptors = InterceptorRegistry(
             RouterSingleton.providers
@@ -136,9 +141,6 @@ internal class Core(
                 .filter { it.navigatorTags.isEmpty() || it.navigatorTags.any(navigatorTags::contains) }
                 .map { InterceptorRegistration(it.interceptor, it.priority) },
         )
-
-        // 初始路由同步种入栈底，保证首次组合读取 backStack 前页面已就位。
-        mBackStack.add(resolveStartEntry(startDestination))
     }
 
     /**
@@ -400,14 +402,18 @@ internal class Core(
         }
 
         response.routeBeforeCallback?.invoke()
+        if (instance is UnknownRoute) {
+            logI {
+                "路由跳转失败！uri: [${response.request.uri}] destination: [${response.request.destination?.let { it::class }}]"
+            }
+            return PushMutation(isSuccess = false)
+        }
+
         val pendingEvents = mutableListOf<BackStackEvent>()
         val previousTopRoute = mBackStack.lastOrNull()
         val added = mBackStack.add(instance)
 
-        if (!added || instance is UnknownRoute) {
-            if (added) {
-                mBackStack.removeAt(mBackStack.lastIndex)
-            }
+        if (!added) {
             logI {
                 "路由跳转失败！uri: [${response.request.uri}] destination: [${response.request.destination?.let { it::class }}]"
             }
@@ -478,8 +484,11 @@ internal class Core(
             pendingEvents.add(BackStackEvent.Pop(victim, mBackStack.toList()))
         }
 
-        mBackStack.removeAt(targetIndex)
-        mBackStack.add(target)
+        // 上方无受保护页面时目标已在栈顶，跳过移除再追加，避免单页根部复用时出现瞬时空栈。
+        if (targetIndex != mBackStack.lastIndex) {
+            mBackStack.removeAt(targetIndex)
+            mBackStack.add(target)
+        }
         pendingEvents.add(BackStackEvent.Push(target, mBackStack.toList()))
         // 目标已成为实际栈顶，消费其 inbox 中待派发结果（与 pop 路径只消费实际栈顶同口径）。
         val dispatchActions = drainDeliverableResultsLocked(target.contentKey())

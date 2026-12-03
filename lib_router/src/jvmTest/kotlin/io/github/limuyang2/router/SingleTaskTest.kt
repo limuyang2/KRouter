@@ -1,5 +1,6 @@
 package io.github.limuyang2.router
 
+import androidx.compose.runtime.snapshots.Snapshot
 import io.github.limuyang2.router.info.ParseRouterInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -466,6 +467,36 @@ class SingleTaskTest {
 
     private fun assertNotSameInstance(expected: Any?, actual: Any?) {
         assertTrue(expected !== actual)
+    }
+
+    @Test
+    fun singleTaskBackToRootNeverExposesEmptyBackStackDuringMutation() = withRouter { navigator, root ->
+        val events = mutableListOf<BackStackEvent>()
+        backgroundScope.launch { navigator.backStackEvents.collect { events += it } }
+        val plain = Plain()
+        navigator.push { destination = plain }
+        runCurrent()
+        events.clear()
+
+        val observedSizes = mutableListOf<Int>()
+        val observerHandle = Snapshot.registerGlobalWriteObserver { state ->
+            if (state === navigator.backStack) {
+                observedSizes += navigator.backStack.size
+            }
+        }
+        try {
+            navigator.push { destination = root; singleTask() }
+            runCurrent()
+        } finally {
+            observerHandle.dispose()
+        }
+
+        // 只移除上方 plain 一次（写后为 size=1），不触发先删 root（size=0）再加回的瞬时空栈。
+        assertEquals(listOf(1), observedSizes)
+        assertEquals(1, navigator.backStack.size)
+        assertSame(root, navigator.last())
+        assertEquals(listOf("Pop", "Push"), events.map { it::class.simpleName })
+        assertSame(root, (events.last() as BackStackEvent.Push).entry)
     }
 
     private fun registerSingleRoute(
