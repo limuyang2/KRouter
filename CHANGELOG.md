@@ -6,6 +6,13 @@ All notable changes to this project are documented in this file.
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/lang/zh-CN/).
 
+## [1.6.2] - 2026-12-03
+
+### 修复 / Fixed
+
+- **消除初始返回栈 Snapshot 空记录与 `singleTask` 瞬时空栈**：`Core` 构造期改为路由注册完成后使用 `SnapshotStateList(1) { startEntry }` 一次性创建含起点的返回栈（并将 `routeResultController` 初始化移至其后），修复非全局快照、只读快照及多线程并发构造时可能观察到空栈导致 Navigation 3 `NavDisplay` 崩溃的问题；`singleTask` 复用拉顶在上方无受保护页面时跳过多余的移除再追加，消除回根时的瞬时空栈；`UnknownRoute` 跳转前置失败返回，避免无效的先入栈再移除抖动。
+  - **Eliminate empty initial backstack snapshot records and transient empty stack in `singleTask`**: `Core` now seeds `mBackStack` atomically via `SnapshotStateList(1) { startEntry }` right after route registration (moving `routeResultController` initialization after it), fixing Navigation 3 `NavDisplay` empty-backstack crashes under non-global, read-only, or concurrent snapshots; `singleTask` skips redundant remove-and-readd when the target is already at the top after trimming, avoiding transient empty stacks on root reuse; `UnknownRoute` pushes now fail before mutating the stack to avoid unnecessary add/remove churn.
+
 ## [1.6.1] - 2026-11-29
 
 ### 新增 / Added
