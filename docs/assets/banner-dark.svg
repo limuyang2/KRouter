@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 380" width="1280" height="380" role="img" aria-label="KRouter — Type-safe Routing for Kotlin Multiplatform and Compose Navigation 3">
+  <defs>
+    <!-- Background gradient -->
+    <linearGradient id="bg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D1A" />
+      <stop offset="52%" stop-color="#0E1528" />
+      <stop offset="100%" stop-color="#0B1324" />
+    </linearGradient>
+
+    <!-- Border gradient -->
+    <linearGradient id="border-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7F52FF" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.45" />
+    </linearGradient>
+
+    <!-- Ambient glows -->
+    <radialGradient id="glow-purple" cx="18%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#7F52FF" stop-opacity="0.30" />
+      <stop offset="55%" stop-color="#7F52FF" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#7F52FF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-cyan" cx="82%" cy="76%" r="50%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.07" />
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-center" cx="62%" cy="35%" r="36%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Brand mark gradient -->
+    <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="50%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </linearGradient>
+
+    <!-- Route flow line gradients -->
+    <linearGradient id="flow-grad-1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A78BFA" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="flow-grad-2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+
+    <!-- Glass card fills -->
+    <linearGradient id="card-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.82" />
+    </linearGradient>
+    <linearGradient id="card-active" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#252E52" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#13223D" stop-opacity="0.94" />
+    </linearGradient>
+    <linearGradient id="card-active-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.75" />
+    </linearGradient>
+
+    <!-- Dot grid pattern -->
+    <pattern id="dot-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94A3B8" fill-opacity="0.14" />
+    </pattern>
+
+    <!-- Clip rounded container -->
+    <clipPath id="banner-clip">
+      <rect x="0" y="0" width="1280" height="380" rx="22" />
+    </clipPath>
+
+    <!-- Soft drop shadow for cards -->
+    <filter id="card-shadow" x="-15%" y="-15%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020617" flood-opacity="0.55" />
+    </filter>
+    <filter id="logo-shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#6366F1" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <g clip-path="url(#banner-clip)">
+    <!-- Base canvas -->
+    <rect x="0" y="0" width="1280" height="380" fill="url(#bg-dark)" />
+    <rect x="0" y="0" width="1280" height="380" fill="url(#dot-grid)" />
+
+    <!-- Ambient glow layers -->
+    <rect x="0" y="0" width="1280" height="380" fill="url(#glow-purple)" />
+    <rect x="0" y="0" width="1280" height="380" fill="url(#glow-cyan)" />
+    <rect x="0" y="0" width="1280" height="380" fill="url(#glow-center)" />
+
+    <!-- Subtle architectural arc lines -->
+    <path d="M 630 -30 C 760 90, 720 280, 880 410" fill="none" stroke="#818CF8" stroke-opacity="0.09" stroke-width="1.5" />
+    <path d="M 700 -30 C 830 110, 800 260, 970 410" fill="none" stroke="#38BDF8" stroke-opacity="0.07" stroke-width="1.5" />
+
+    <!-- ==================== LEFT BRAND SECTION ==================== -->
+    <g transform="translate(64, 62)">
+      <!-- Eyebrow pill -->
+      <rect x="0" y="0" width="244" height="28" rx="14" fill="#7F52FF" fill-opacity="0.14" stroke="#A78BFA" stroke-opacity="0.35" stroke-width="1" />
+      <circle cx="15" cy="14" r="4" fill="#A78BFA" />
+      <text x="27" y="18.5" fill="#C4B5FD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.6">KOTLIN MULTIPLATFORM · NAV 3</text>
+
+      <!-- Logo mark + Wordmark -->
+      <g transform="translate(0, 48)">
+        <!-- Logo tile (64x64) -->
+        <rect x="0" y="0" width="64" height="64" rx="16" fill="url(#logo-grad)" filter="url(#logo-shadow)" />
+        <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1" />
+        <!-- Geometric K-route glyph inside logo -->
+        <path d="M 21 17 L 21 47" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M 21 32 L 33 32 C 37 32, 39 22, 44 20" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 21 32 L 33 32 C 37 32, 39 42, 44 44" fill="none" stroke="#E0F2FE" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="46" cy="19.5" r="3.6" fill="#FFFFFF" />
+        <circle cx="46" cy="44.5" r="3.6" fill="#BAE6FD" />
+        <circle cx="21" cy="32" r="3.2" fill="#FFFFFF" />
+
+        <!-- Title -->
+        <text x="84" y="48" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.2">KRouter</text>
+      </g>
+
+      <!-- Tagline -->
+      <text x="2" y="146" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500">Type-safe routing, interceptors, and result delivery</text>
+      <text x="2" y="173" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400">Powered by KSP · Gradle Module Aggregation · Compose Navigation 3</text>
+
+      <!-- Platform chips (6 targets) -->
+      <g transform="translate(0, 204)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">
+        <!-- Android -->
+        <rect x="0" y="0" width="84" height="30" rx="8" fill="#1E293B" fill-opacity="0.72" stroke="#334155" stroke-width="1" />
+        <circle cx="15" cy="15" r="3.5" fill="#34D399" />
+        <text x="26" y="19.5" fill="#E2E8F0">Android</text>
+
+        <!-- JVM -->
+        <rect x="94" y="0" width="62" height="30" rx="8" fill="#1E293B" fill-opacity="0.72" stroke="#334155" stroke-width="1" />
+        <circle cx="109" cy="15" r="3.5" fill="#F59E0B" />
+        <text x="120" y="19.5" fill="#E2E8F0">JVM</text>
+
+        <!-- iOS -->
+        <rect x="166" y="0" width="56" height="30" rx="8" fill="#1E293B" fill-opacity="0.72" stroke="#334155" stroke-width="1" />
+        <circle cx="181" cy="15" r="3.5" fill="#38BDF8" />
+        <text x="192" y="19.5" fill="#E2E8F0">iOS</text>
+
+        <!-- macOS -->
+        <rect x="232" y="0" width="82" height="30" rx="8" fill="#1E293B" fill-opacity="0.72" stroke="#334155" stroke-width="1" />
+        <circle cx="247" cy="15" r="3.5" fill="#A78BFA" />
+        <text x="258" y="19.5" fill="#E2E8F0">macOS</text>
+
+        <!-- JS -->
+        <rect x="324" y="0" width="52" height="30" rx="8" fill="#1E293B" fill-opacity="0.72" stroke="#334155" stroke-width="1" />
+        <circle cx="339" cy="15" r="3.5" fill="#FACC15" />
+        <text x="350" y="19.5" fill="#E2E8F0">JS</text>
+
+        <!-- Wasm -->
+        <rect x="386" y="0" width="74" height="30" rx="8" fill="#1E293B" fill-opacity="0.72" stroke="#334155" stroke-width="1" />
+        <circle cx="401" cy="15" r="3.5" fill="#818CF8" />
+        <text x="412" y="19.5" fill="#E2E8F0">Wasm</text>
+      </g>
+    </g>
+
+    <!-- ==================== RIGHT ROUTING ARCHITECTURE VISUAL ==================== -->
+    <g transform="translate(658, 36)">
+      <!-- Connector curves between nodes -->
+      <!-- Input -> Interceptor -->
+      <path d="M 212 80 C 250 80, 250 148, 286 148" fill="none" stroke="url(#flow-grad-1)" stroke-width="2.2" stroke-linecap="round" />
+      <circle cx="212" cy="80" r="3.5" fill="#A78BFA" />
+      <circle cx="286" cy="148" r="3.5" fill="#38BDF8" />
+
+      <!-- Module Index -> Interceptor -->
+      <path d="M 212 216 C 250 216, 250 148, 286 148" fill="none" stroke="#818CF8" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+      <circle cx="212" cy="216" r="3.5" fill="#818CF8" />
+
+      <!-- Interceptor -> BackStack -->
+      <path d="M 346 148 L 396 148" fill="none" stroke="url(#flow-grad-1)" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M 389 142 L 397 148 L 389 154" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- RouteResult return arc from active card back toward interceptor/caller -->
+      <path d="M 498 242 C 498 286, 362 286, 322 252" fill="none" stroke="url(#flow-grad-2)" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" />
+      <path d="M 329 250 L 320 251 L 325 259" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- Card 1: Route Entry (URL / Instance) -->
+      <g filter="url(#card-shadow)">
+        <rect x="0" y="34" width="212" height="92" rx="14" fill="url(#card-glass)" stroke="#334155" stroke-width="1.2" />
+        <circle cx="18" cy="54" r="4" fill="#A78BFA" />
+        <text x="30" y="58" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="0.5">ROUTE REQUEST</text>
+        <rect x="14" y="69" width="184" height="25" rx="6" fill="#0F172A" stroke="#7F52FF" stroke-opacity="0.38" stroke-width="1" />
+        <text x="106" y="85.5" text-anchor="middle" fill="#C4B5FD" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">@Router("app://item")</text>
+        <text x="106" y="112" text-anchor="middle" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8">URL · Instance · @RouterParam</text>
+      </g>
+
+      <!-- Card 2: KSP + Gradle Module Index -->
+      <g filter="url(#card-shadow)">
+        <rect x="0" y="170" width="212" height="92" rx="14" fill="url(#card-glass)" stroke="#334155" stroke-width="1.2" />
+        <circle cx="18" cy="190" r="4" fill="#818CF8" />
+        <text x="30" y="194" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="0.5">KSP MODULE INDEX</text>
+        <!-- Mini module nodes -->
+        <rect x="14" y="205" width="56" height="23" rx="6" fill="#1E1B4B" stroke="#6366F1" stroke-opacity="0.45" stroke-width="1" />
+        <text x="42" y="220" text-anchor="middle" fill="#A5B4FC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">app</text>
+        <rect x="78" y="205" width="56" height="23" rx="6" fill="#172554" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="1" />
+        <text x="106" y="220" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">feat A</text>
+        <rect x="142" y="205" width="56" height="23" rx="6" fill="#083344" stroke="#06B6D4" stroke-opacity="0.45" stroke-width="1" />
+        <text x="170" y="220" text-anchor="middle" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">feat B</text>
+        <text x="106" y="248" text-anchor="middle" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8">Zero reflection · Auto merge</text>
+      </g>
+
+      <!-- Center Node: Interceptor Gate -->
+      <g transform="translate(286, 118)" filter="url(#card-shadow)">
+        <rect x="0" y="0" width="60" height="60" rx="16" fill="url(#card-active)" stroke="url(#card-active-border)" stroke-width="1.5" />
+        <!-- Shield / Gate vector icon -->
+        <path d="M 30 15 L 43 20.5 L 43 31 C 43 38.5, 37.2 44.2, 30 46.5 C 22.8 44.2, 17 38.5, 17 31 L 17 20.5 Z" fill="#7F52FF" fill-opacity="0.22" stroke="#C4B5FD" stroke-width="1.8" stroke-linejoin="round" />
+        <path d="M 25.5 31 L 28.8 34.2 L 35.5 27" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <text x="316" y="196" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.4">INTERCEPTOR</text>
+
+      <!-- Right Stack: Nav3 BackStack Layered Cards -->
+      <g transform="translate(402, 34)" filter="url(#card-shadow)">
+        <!-- Stack header label -->
+        <text x="16" y="-2" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="0.6">NAV 3 BACKSTACK</text>
+
+        <!-- Layer 1 (Bottom / Root protected) -->
+        <rect x="16" y="10" width="144" height="58" rx="12" fill="#0F172A" fill-opacity="0.90" stroke="#334155" stroke-width="1.2" />
+        <circle cx="32" cy="29" r="3.5" fill="#64748B" />
+        <text x="44" y="33" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">HomeRoute</text>
+        <rect x="44" y="40" width="72" height="17" rx="4" fill="#1E293B" />
+        <text x="80" y="52" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2">root · lock</text>
+
+        <!-- Layer 2 (Middle) -->
+        <rect x="8" y="74" width="152" height="58" rx="12" fill="url(#card-glass)" stroke="#475569" stroke-width="1.2" />
+        <circle cx="24" cy="93" r="3.5" fill="#818CF8" />
+        <text x="36" y="97" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">ProductList</text>
+        <rect x="36" y="104" width="76" height="17" rx="4" fill="#1E1B4B" />
+        <text x="74" y="116" text-anchor="middle" fill="#A5B4FC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2">singleTask</text>
+
+        <!-- Layer 3 (Active Top) -->
+        <rect x="0" y="138" width="160" height="68" rx="13" fill="url(#card-active)" stroke="url(#card-active-border)" stroke-width="1.6" />
+        <circle cx="16" cy="160" r="4" fill="#38BDF8" />
+        <text x="28" y="164" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700">DetailPage</text>
+        <rect x="28" y="175" width="52" height="18" rx="5" fill="#0EA5E9" fill-opacity="0.22" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="0.8" />
+        <text x="54" y="187.5" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600">ACTIVE</text>
+        <rect x="86" y="175" width="58" height="18" rx="5" fill="#10B981" fill-opacity="0.18" stroke="#34D399" stroke-opacity="0.4" stroke-width="0.8" />
+        <text x="115" y="187.5" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600">popUpTo</text>
+      </g>
+
+      <!-- RouteResult badge on return arc -->
+      <rect x="356" y="264" width="114" height="24" rx="12" fill="#064E3B" fill-opacity="0.88" stroke="#34D399" stroke-opacity="0.55" stroke-width="1" />
+      <text x="413" y="280" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">RouteResult&lt;T&gt;</text>
+    </g>
+
+    <!-- Outer crisp border -->
+    <rect x="1" y="1" width="1278" height="378" rx="21" fill="none" stroke="url(#border-dark)" stroke-width="1.5" />
+  </g>
+</svg>

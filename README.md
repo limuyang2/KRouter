@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg" />
+    <img alt="KRouter — Type-safe Routing for Kotlin Multiplatform &amp; Compose Navigation 3" src="docs/assets/banner-dark.svg" width="100%" />
+  </picture>
+</p>
+
 # KRouter
 
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.limuyang2/router.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/io.github.limuyang2/router)
